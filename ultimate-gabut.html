@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>About Yong Ultimate Gabut</title>
+<style>
+body{margin:0;padding:0;font-family:Arial,sans-serif;color:white;background:#0f172a;text-align:center;}
+#clock{margin:10px;font-size:20px;}
+.avatar{width:120px;border-radius:50%;margin:10px;box-shadow:0 0 20px #38bdf8;animation:glow 2s infinite alternate;transition:0.3s;}
+.avatar:hover{box-shadow:0 0 50px #22c55e;transform:scale(1.05);}
+@keyframes glow{from{box-shadow:0 0 10px #38bdf8;}to{box-shadow:0 0 30px #38bdf8;}}
+.chat{background:#1e293b;height:200px;overflow-y:auto;padding:10px;border-radius:10px;margin-bottom:10px;}
+.bubble{background:#334155;padding:8px;margin:5px;border-radius:8px;animation:slide 0.3s ease;}
+@keyframes slide{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);}}
+.inputArea{display:flex;gap:5px;}
+input{flex:1;padding:6px;}
+button{padding:6px 10px;border:none;border-radius:6px;background:#38bdf8;color:white;cursor:pointer;margin-top:5px;transition:0.2s;}
+button:hover{transform:scale(1.05);background:#0ea5e9;}
+#popup{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);display:none;justify-content:center;align-items:center;}
+.popupBox{background:#1e293b;padding:20px;border-radius:10px;text-align:center;}
+#popup button{margin-top:10px;}
+#music{width:220px;margin-bottom:10px;}
+#meme{display:none;width:200px;margin-top:10px;}
+</style>
+</head>
+<body>
+
+<div id="clock"></div>
+
+<div class="musicBox">
+<p>🎵 Lagu gabut hari ini</p>
+<audio id="music" controls></audio>
+</div>
+
+<img src="avatar.png" class="avatar">
+
+<button id="quoteBtn">Kata kata hari ini</button>
+<button id="memeBtn">Jangan dipencet</button>
+<button id="surpriseBtn">Surprise Gabut!</button>
+
+<div id="chat" class="chat"></div>
+
+<div class="inputArea">
+<input id="question" placeholder="tanya tentang gw">
+<button id="askBtn">Tanya</button>
+</div>
+
+<img id="meme">
+
+<p>Score Meme: <span id="score">0</span></p>
+
+<!-- Tombol ke Page 2 -->
+<a href="page2.html"><button id="page2Btn">Halaman Gabut Level 2</button></a>
+
+<!-- Popup Quote -->
+<div id="popup">
+<div class="popupBox">
+<h3>Kata kata hari ini</h3>
+<p id="quote"></p>
+<button id="nextQuote">Tanya</button>
+<button id="closePopup">Tutup</button>
+</div>
+</div>
+
+<script>
+// --- DATA BOT ---
+const data = {
+  "lahir":"22 september 2012🤨",
+  "tinggal":"babel",
+  "sekolah":"pokoknya sekolah😜",
+  "sahabat":"makhluk hidup🐵",
+  "status hubungan":"single🤡",
+  "status hidup":"pelajar😜",
+  "pekerjaan":"nganggur🥀",
+  "nama":"Yongki Gwanteng😜",
+  "umur":"14"
+};
+
+// --- SELECTOR ---
+const chat = document.getElementById("chat");
+const question = document.getElementById("question");
+const askBtn = document.getElementById("askBtn");
+const quoteBtn = document.getElementById("quoteBtn");
+const popup = document.getElementById("popup");
+const nextQuoteBtn = document.getElementById("nextQuote");
+const closePopupBtn = document.getElementById("closePopup");
+const quoteText = document.getElementById("quote");
+const memeBtn = document.getElementById("memeBtn");
+const memeImg = document.getElementById("meme");
+const music = document.getElementById("music");
+const surpriseBtn = document.getElementById("surpriseBtn");
+const scoreEl = document.getElementById("score");
+let score = 0;
+
+// --- QUOTES ---
+const quotes = [
+"hidup santai tapi jangan lupa makan",
+"hari ini gabut besok juga",
+"jangan mikir berat hidup aja udah berat",
+"kalau gagal coba tidur dulu",
+"hidup itu aneh tapi ya jalanin aja"
+];
+
+// --- MEME ---
+const memes = [
+"https://i.imgflip.com/30b1gx.jpg",
+"https://i.imgflip.com/1bij.jpg",
+"https://i.imgflip.com/26am.jpg"
+];
+
+// --- MUSIK ---
+const songs = ["lagu1.mp3","lagu2.mp3","lagu3.mp3"];
+
+// --- WARNA RANDOM ---
+const colors = ["#0f172a","#1e293b","#111827","#1f2937","#0b132b","#581c87","#b91c1c"];
+
+// --- FUNGSI ---
+function ask(){
+  let q = question.value.toLowerCase();
+  let reply = "gw gatau";
+  for(let key in data) if(q.includes(key)) reply=data[key];
+  chat.innerHTML += `<div class='bubble'>${q}</div><div class='bubble'>${reply}</div>`;
+  chat.scrollTop = chat.scrollHeight;
+  question.value="";
+}
+
+function updateClock(){
+  const now = new Date();
+  const h = String(now.getHours()).padStart(2,'0');
+  const m = String(now.getMinutes()).padStart(2,'0');
+  const s = String(now.getSeconds()).padStart(2,'0');
+  document.getElementById("clock").innerText = `${h}:${m}:${s}`;
+}
+
+function randomQuote(){
+  const q = quotes[Math.floor(Math.random()*quotes.length)];
+  quoteText.innerText = q;
+}
+
+function openPopup(){ popup.style.display="flex"; randomQuote(); }
+function closePopup(){ popup.style.display="none"; }
+
+function showMeme(){
+  memeImg.src = memes[Math.floor(Math.random()*memes.length)];
+  memeImg.style.display="block";
+  score++; scoreEl.innerText=score;
+}
+
+function randomSong(){ music.src = songs[Math.floor(Math.random()*songs.length)]; }
+function randomTheme(){ document.body.style.backgroundColor = colors[Math.floor(Math.random()*colors.length)]; }
+
+function surpriseGabut(){
+  randomTheme();
+  showMeme();
+  openPopup();
+  randomSong();
+}
+
+// --- EVENT LISTENER ---
+askBtn.addEventListener("click",ask);
+quoteBtn.addEventListener("click",openPopup);
+nextQuoteBtn.addEventListener("click",randomQuote);
+closePopupBtn.addEventListener("click",closePopup);
+memeBtn.addEventListener("click",showMeme);
+surpriseBtn.addEventListener("click",surpriseGabut);
+
+// --- ONLOAD ---
+window.onload = function(){
+  randomSong();
+  updateClock();
+  randomTheme();
+  setInterval(updateClock,1000);
+  setInterval(randomTheme,5000);
+}
+</script>
+</body>
+</html>

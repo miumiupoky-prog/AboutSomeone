@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Gabut Level 2 - Yong</title>
+<link rel="stylesheet" href="style2.css">
+</head>
+<body>
+
+<div class="container">
+
+<h2>Halaman Gabut Level 2</h2>
+
+<!-- Random Fakta -->
+<div class="section">
+<h3>Fakta Aneh</h3>
+<p id="fact">Klik tombol buat fakta random</p>
+<button onclick="randomFact()">Fakta Lagi</button>
+</div>
+
+<!-- Wall of Meme -->
+<div class="section">
+<h3>Meme Wall</h3>
+<div id="memeWall" class="memeWall"></div>
+<button onclick="addMeme()">Tambah Meme</button>
+</div>
+
+<!-- Kotak Emoji -->
+<div class="section">
+<h3>Emoji Random</h3>
+<div id="emojiBox" class="emojiBox"></div>
+<button onclick="addEmoji()">Tambah Emoji</button>
+</div>
+
+<!-- Mini Game -->
+<div class="section">
+<h3>Game Klik Gabut</h3>
+<p>Score: <span id="score">0</span></p>
+<button onclick="clickGame()">Klik Aku!</button>
+</div>
+
+<!-- Confetti -->
+<div class="section">
+<h3>Rayakan Gabut</h3>
+<button onclick="confettiFun()">🎉 Rayakan</button>
+<div id="confetti"></div>
+</div>
+
+<script src="script2.js"></script>
+</body>
+</html>
+
+<a href="index.html"><button>Kembali ke About Yong</button></a>
